@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   icons: {
     icon: '/img/original/gw-logo.png',
   },
+  verification: {
+    google: 'tu4rYbo2yw5fEQnnF0_PwzC4YxsLAyPtuBCoSbIrNt0',
+  },
 };
 
 export default function RootLayout({
