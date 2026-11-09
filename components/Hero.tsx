@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
-import { Download, ArrowUpRight, MapPin } from 'lucide-react';
+import { Download, MapPin } from 'lucide-react';
 import { Profile } from '@/lib/types';
 
 interface HeroProps {
@@ -14,8 +14,8 @@ export default function Hero({ profile }: HeroProps) {
   const { lang, t } = useLanguage();
 
   const title = lang === 'id' 
-    ? (profile?.title_id || 'Gilang Surya Ramadhan — Specialist Programmer')
-    : (profile?.title_en || 'Gilang Surya Ramadhan — Specialist Programmer');
+    ? (profile?.title_id || 'Gilang Surya Ramadhan - Specialist Programmer')
+    : (profile?.title_en || 'Gilang Surya Ramadhan - Specialist Programmer');
 
   const tagline = lang === 'id'
     ? (profile?.tagline_id || 'Bersemangat dalam bidang teknologi, selalu mengikuti perkembangan terbaru dan berusaha memberikan solusi terbaik melalui pemrograman.')
@@ -42,14 +42,13 @@ export default function Hero({ profile }: HeroProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         
         {/* Main Bento Hero Card (8 cols) */}
-        <div className="bento-card lg:col-span-8 p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative bg-gradient-to-br from-white to-neutral-50 dark:from-[#141417] dark:to-[#0f0f12]">
-          <div className="bento-glow" />
+        <div className="bento-card lg:col-span-8 p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative bg-white dark:bg-[#141417]">
           
           <div className="space-y-6">
             
-            {/* Status Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            {/* Status availability: teks polos, dot statis menandai status nyata. */}
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>{t('Tersedia untuk Kolaborasi & Proyek', 'Available for Collaboration & Work')}</span>
             </div>
 
@@ -74,7 +73,7 @@ export default function Hero({ profile }: HeroProps) {
             <a
               href={cvUrl}
               download={cvFileName}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 shadow-sm transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 shadow-sm transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>{t('Unduh CV', 'Download CV')}</span>
@@ -82,10 +81,9 @@ export default function Hero({ profile }: HeroProps) {
 
             <a
               href="#work"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-200 dark:hover:bg-neutral-700/80 text-neutral-800 dark:text-neutral-200 transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-200 dark:hover:bg-neutral-700/80 text-neutral-800 dark:text-neutral-200 transition-colors"
             >
-              <span>{t('Lihat Proyek', 'View Projects')}</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span>{t('Lihat Studi Kasus', 'See Case Studies')}</span>
             </a>
           </div>
 
@@ -107,8 +105,8 @@ export default function Hero({ profile }: HeroProps) {
 
           {/* Bottom Floating Metadata Pills */}
           <div className="relative z-10 space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-black/60 backdrop-blur-md text-white border border-white/10">
-              <MapPin className="w-3.5 h-3.5 text-red-400" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-black/60 text-white border border-white/10">
+              <MapPin className="w-3.5 h-3.5 text-neutral-300" />
               <span>{location}</span>
             </div>
 

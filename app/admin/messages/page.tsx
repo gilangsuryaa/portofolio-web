@@ -195,7 +195,7 @@ export default function AdminMessagesPage() {
               <div className="pt-4 border-t border-gray-100 dark:border-gray-800 flex justify-end">
                 <a
                   href={`mailto:${selectedMessage.email}?subject=Balasan Portofolio - Gilang Surya Ramadhan`}
-                  className="px-6 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-md shadow-red-500/20 transition flex items-center gap-2 text-sm"
+                  className="px-6 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-sm transition flex items-center gap-2 text-sm"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Balas via Email</span>

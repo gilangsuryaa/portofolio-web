@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
+import { Lock, Mail, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminLoginPage() {
@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
         
         {/* Brand Header */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 border border-red-500/20 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-red-500/10">
+          <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 border border-red-500/20 flex items-center justify-center mx-auto mb-4 shadow-sm">
             <Lock className="w-7 h-7" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
@@ -98,10 +98,9 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-lg shadow-red-500/25 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-2"
+              className="w-full py-3.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-2"
             >
               <span>{loading ? 'Memproses...' : 'Masuk ke Dashboard'}</span>
-              <ArrowRight className="w-4 h-4" />
             </button>
           </form>
         </div>

@@ -4,7 +4,6 @@ import React from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import { Skill } from '@/lib/types';
-import { Code2 } from 'lucide-react';
 
 interface SkillsProps {
   skills: Skill[];
@@ -16,22 +15,14 @@ export default function SkillsSection({ skills }: SkillsProps) {
   return (
     <section id="skills" className="py-4">
       <div className="bento-card p-8 sm:p-10 bg-white dark:bg-[#141417]">
-        <div className="bento-glow" />
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
-              <Code2 className="w-4 h-4" />
-            </span>
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white tracking-tight">
-                {t('Keahlian & Teknologi', 'Skills & Technologies')}
-              </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                {t('Bahasa pemrograman, framework, dan tools yang saya gunakan.', 'Programming languages, frameworks, and modern tools in my workflow.')}
-              </p>
-            </div>
-          </div>
+        <div className="mb-8">
+          <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white tracking-tight">
+            {t('Keahlian & Teknologi', 'Skills & Technologies')}
+          </h2>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            {t('Bahasa pemrograman, framework, dan tools yang saya gunakan.', 'Programming languages, frameworks, and modern tools in my workflow.')}
+          </p>
         </div>
 
         {/* Minimalist Skills Badges Grid */}
@@ -56,7 +47,7 @@ export default function SkillsSection({ skills }: SkillsProps) {
                 <h4 className="text-xs sm:text-sm font-bold text-neutral-800 dark:text-neutral-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
                   {skill.name}
                 </h4>
-                <span className="text-[11px] text-neutral-400 block truncate">
+                <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block truncate">
                   {skill.category || 'Development'}
                 </span>
               </div>

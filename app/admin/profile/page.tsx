@@ -478,7 +478,7 @@ export default function AdminProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-8 py-3.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-lg shadow-red-500/25 transition flex items-center gap-2 cursor-pointer disabled:opacity-70"
+            className="px-8 py-3.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-sm transition flex items-center gap-2 cursor-pointer disabled:opacity-70"
           >
             {saving ? (
               <>

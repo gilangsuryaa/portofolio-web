@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+/* R-39: satu tempat untuk affordance kursor. `:where()` menjaga specificity 0
+   supaya tidak menimpa utility Tailwind mana pun. */
+@layer base {
+  :where(a[href], button:not(:disabled), [role="button"], [role="tab"], [role="switch"], summary, select, label[for], input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+  :where(button, input, select, textarea)[disabled],
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  /* Heading memakai Plus Jakarta Sans (--font-heading) agar punya karakter
+     sendiri, terpisah dari Inter untuk body. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), var(--font-inter), system-ui, sans-serif;
+  }
+}
+
 :root {
   --bento-bg: #f5f5f7;
   --bento-card: #ffffff;
@@ -139,24 +156,9 @@ body {
   overflow: hidden;
 }
 
+/* Elevasi saat hover cukup lewat border; shadow default dihapus (R-12). */
 .bento-card:hover {
   border-color: var(--bento-border-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.07);
-}
-
-.dark .bento-card:hover {
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-}
-
-/* Subtle Card Glow */
-.bento-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
 }
 
 /* Bento Pill Tag */

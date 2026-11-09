@@ -53,7 +53,7 @@ export default function AdminProjectsPage() {
 
         <Link
           href="/admin/projects/new"
-          className="px-5 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-md shadow-red-500/20 transition flex items-center gap-2"
+          className="px-5 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-sm transition flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Proyek Baru</span>
@@ -102,7 +102,7 @@ export default function AdminProjectsPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-black/60 text-white backdrop-blur-md">
+                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-black/60 text-white">
                       {proj.category_id || proj.category_en}
                     </span>
                   </div>

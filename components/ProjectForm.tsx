@@ -146,7 +146,7 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
         <button
           type="submit"
           disabled={saving}
-          className="px-6 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-md shadow-red-500/20 transition flex items-center gap-2 cursor-pointer disabled:opacity-70"
+          className="px-6 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-sm transition flex items-center gap-2 cursor-pointer disabled:opacity-70"
         >
           {saving ? (
             <>

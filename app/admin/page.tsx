@@ -115,7 +115,7 @@ export default function AdminDashboardPage() {
             {loading ? '...' : projectCount}
           </div>
           <Link href="/admin/projects" className="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline inline-flex items-center gap-1">
-            Kelola Proyek <ArrowRight className="w-3 h-3" />
+            Kelola Proyek
           </Link>
         </div>
 
@@ -135,7 +135,7 @@ export default function AdminDashboardPage() {
             )}
           </div>
           <Link href="/admin/messages" className="text-xs text-red-600 dark:text-red-400 font-semibold hover:underline inline-flex items-center gap-1">
-            Lihat Pesan Masuk <ArrowRight className="w-3 h-3" />
+            Lihat Pesan Masuk
           </Link>
         </div>
 
@@ -150,7 +150,7 @@ export default function AdminDashboardPage() {
             {loading ? '...' : skillCount}
           </div>
           <Link href="/admin/skills" className="text-xs text-amber-600 dark:text-amber-400 font-semibold hover:underline inline-flex items-center gap-1">
-            Kelola Skills <ArrowRight className="w-3 h-3" />
+            Kelola Skills
           </Link>
         </div>
 
@@ -165,7 +165,7 @@ export default function AdminDashboardPage() {
             {loading ? '...' : educationCount}
           </div>
           <Link href="/admin/education" className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold hover:underline inline-flex items-center gap-1">
-            Kelola Riwayat <ArrowRight className="w-3 h-3" />
+            Kelola Riwayat
           </Link>
         </div>
 

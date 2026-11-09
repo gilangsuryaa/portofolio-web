@@ -6,7 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { Project } from '@/lib/types';
 import { coverTransitionName } from '@/lib/view-transition';
 import TransitionLink from '@/components/TransitionLink';
-import { Briefcase, ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 
 interface ProjectsProps {
   projects: Project[];
@@ -21,10 +21,6 @@ export default function ProjectsSection({ projects }: ProjectsProps) {
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 mb-2">
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>{t('Karya & Portofolio', 'Selected Works')}</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
             {t('Proyek Unggulan', 'Featured Projects')}
           </h2>
@@ -34,17 +30,18 @@ export default function ProjectsSection({ projects }: ProjectsProps) {
         </p>
       </div>
 
-      {/* Asymmetric Bento Grid */}
+      {/* Bento grid asimetris. Preferensi pemilik (override R-05): mosaic disengaja
+          supaya tiap proyek punya bobot visual berbeda. Dicatat di DESIGN.md. */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {projects.map((project, idx) => {
           const category = lang === 'id' ? project.category_id : project.category_en;
           const desc = lang === 'id' ? project.description_id : project.description_en;
           
-          // Asymmetric column widths: First is 7 cols, second is 5 cols, others 6 cols
-          const colSpan = idx === 0 
-            ? 'lg:col-span-7' 
-            : idx === 1 
-            ? 'lg:col-span-5' 
+          // Lebar kolom asimetris: 7 / 5 / 6 / 6 (berulang).
+          const colSpan = idx === 0
+            ? 'lg:col-span-7'
+            : idx === 1
+            ? 'lg:col-span-5'
             : 'lg:col-span-6';
 
           return (
@@ -52,7 +49,6 @@ export default function ProjectsSection({ projects }: ProjectsProps) {
               key={project.id || project.slug}
               className={`bento-card ${colSpan} p-6 sm:p-8 flex flex-col justify-between group bg-white dark:bg-[#141417] relative`}
             >
-              <div className="bento-glow" />
 
               {/* Cover Image Container — ujung awal shared element transition.
                   Nama dibuat dari slug agar unik; kalau dua elemen di satu halaman
@@ -71,7 +67,7 @@ export default function ProjectsSection({ projects }: ProjectsProps) {
                 />
                 
                 <div className="absolute top-3 left-3">
-                  <span className="px-3 py-1 text-xs font-semibold rounded-full bg-white/90 dark:bg-black/80 backdrop-blur-md text-neutral-900 dark:text-white border border-black/5 dark:border-white/10 shadow-sm">
+                  <span className="px-3 py-1 text-xs font-semibold rounded-md bg-white/90 dark:bg-black/80 text-neutral-900 dark:text-white border border-black/5 dark:border-white/10 shadow-sm">
                     {category}
                   </span>
                 </div>

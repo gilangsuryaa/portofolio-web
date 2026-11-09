@@ -52,7 +52,7 @@ export default function Footer({ profile }: FooterProps) {
             <a
               href={`mailto:${email}`}
               aria-label="Email"
-              className="p-2.5 rounded-full bg-neutral-100 dark:bg-[#18181d] text-neutral-600 dark:text-neutral-300 hover:text-red-500 transition"
+              className="p-2.5 rounded-full bg-neutral-100 dark:bg-[#18181d] text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -76,7 +76,7 @@ export default function Footer({ profile }: FooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="p-2.5 rounded-full bg-neutral-100 dark:bg-[#18181d] text-neutral-600 dark:text-neutral-300 hover:text-pink-500 transition"
+              className="p-2.5 rounded-full bg-neutral-100 dark:bg-[#18181d] text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
             >
               <Instagram className="w-4 h-4" />
             </a>

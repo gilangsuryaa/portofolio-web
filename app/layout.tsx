@@ -20,7 +20,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Gilang Surya Ramadhan — Portfolio',
+  title: 'Gilang Surya Ramadhan - Portfolio',
   description: 'Specialist Programmer & Software Engineering Student at SMK Telkom Purwokerto',
   icons: {
     icon: '/img/original/gw-logo.png',

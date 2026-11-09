@@ -84,7 +84,7 @@ export default function AdminEducationPage() {
 
         <button
           onClick={handleOpenAdd}
-          className="px-5 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-md shadow-red-500/20 transition flex items-center gap-2 cursor-pointer"
+          className="px-5 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-sm transition flex items-center gap-2 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Pendidikan</span>
@@ -258,7 +258,7 @@ export default function AdminEducationPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-md shadow-red-500/20 transition flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl font-semibold bg-[#e63946] hover:bg-[#dc2626] text-white shadow-sm transition flex items-center gap-2"
                 >
                   <Save className="w-4 h-4" />
                   <span>Simpan</span>

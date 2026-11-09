@@ -11,7 +11,7 @@ import { subscribeToRealtime } from '@/lib/supabase/client';
 import { Project, Profile } from '@/lib/types';
 import { initialProjects, initialProfile } from '@/lib/supabase/fallback-data';
 import { coverTransitionName, isViewTransitionNavigation } from '@/lib/view-transition';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Home, Sun, Moon, Github, Globe, Wrench, Clock, UserCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Home, Sun, Moon, Github, Globe } from 'lucide-react';
 
 export default function ProjectCaseStudyPage() {
   const params = useParams();
@@ -115,7 +115,7 @@ export default function ProjectCaseStudyPage() {
         <h1 className="text-2xl font-bold mb-4">{t('Proyek Tidak Ditemukan', 'Project Not Found')}</h1>
         <Link
           href="/"
-          className="px-6 py-2.5 rounded-full bg-neutral-900 text-white font-semibold text-xs"
+          className="px-6 py-2.5 rounded-lg bg-neutral-900 text-white font-semibold text-xs"
         >
           {t('Kembali ke Beranda', 'Back to Home')}
         </Link>
@@ -139,7 +139,7 @@ export default function ProjectCaseStudyPage() {
 
       {/* Floating Navbar */}
       <header className="sticky top-4 z-50 max-w-5xl mx-auto px-4 sm:px-6 w-full">
-        <div className="bento-card px-4 sm:px-6 py-3 bg-white/80 dark:bg-[#121215]/80 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-lg shadow-black/[0.03] dark:shadow-black/40 flex items-center justify-between rounded-full">
+        <div className="bento-card px-4 sm:px-6 py-3 bg-white/80 dark:bg-[#121215]/80 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-lg shadow-black/[0.03] dark:shadow-black/40 flex items-center justify-between rounded-2xl">
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="p-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 group-hover:bg-neutral-200 transition">
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export default function ProjectCaseStudyPage() {
              <button
                onClick={toggleLang}
                aria-label="Toggle language"
-               className="px-2.5 py-1 text-xs font-semibold rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200"
+               className="px-2.5 py-1 text-xs font-semibold rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200"
              >
                <span className="relative block w-full h-full">
                  <span
@@ -206,10 +206,9 @@ export default function ProjectCaseStudyPage() {
         
         {/* Main Showcase Hero Bento */}
         <div className="bento-card p-8 sm:p-12 bg-white dark:bg-[#141417] space-y-8">
-          <div className="bento-glow" />
 
           <div className="space-y-4 max-w-3xl">
-            <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+            <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
               {category}
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
@@ -242,30 +241,27 @@ export default function ProjectCaseStudyPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {role && (
             <div className="bento-card p-6 bg-white dark:bg-[#141417]">
-              <div className="flex items-center gap-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">
-                <UserCheck className="w-3.5 h-3.5 text-blue-500" />
-                <span>{t('Peran Saya', 'My Role')}</span>
-              </div>
+              <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2">
+                {t('Peran Saya', 'My Role')}
+              </p>
               <p className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white">{role}</p>
             </div>
           )}
 
           {project.tools && (
             <div className="bento-card p-6 bg-white dark:bg-[#141417]">
-              <div className="flex items-center gap-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">
-                <Wrench className="w-3.5 h-3.5 text-blue-500" />
-                <span>{t('Teknologi', 'Tech Stack')}</span>
-              </div>
+              <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2">
+                {t('Teknologi', 'Tech Stack')}
+              </p>
               <p className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white">{project.tools}</p>
             </div>
           )}
 
           {timeline && (
             <div className="bento-card p-6 bg-white dark:bg-[#141417]">
-              <div className="flex items-center gap-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">
-                <Clock className="w-3.5 h-3.5 text-blue-500" />
-                <span>{t('Durasi Proyek', 'Timeline')}</span>
-              </div>
+              <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2">
+                {t('Durasi Proyek', 'Timeline')}
+              </p>
               <p className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white">{timeline}</p>
             </div>
           )}
@@ -317,7 +313,7 @@ export default function ProjectCaseStudyPage() {
               href={project.github_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 shadow-sm transition hover:opacity-90"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 shadow-sm transition hover:opacity-90"
             >
               <Github className="w-4 h-4" />
               <span>{t('Lihat Source Code', 'View Source Code')}</span>
@@ -328,7 +324,7 @@ export default function ProjectCaseStudyPage() {
               href={project.live_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 transition"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition"
             >
               <Globe className="w-4 h-4" />
               <span>{t('Kunjungi Live Demo', 'Visit Live Demo')}</span>
@@ -345,7 +341,7 @@ export default function ProjectCaseStudyPage() {
             >
               <ArrowLeft className="w-4 h-4 text-neutral-400 group-hover:-translate-x-1 transition-transform" />
               <div>
-                <span className="block text-[11px] text-neutral-400">{t('Proyek Sebelumnya', 'Previous')}</span>
+                <span className="block text-[11px] text-neutral-500 dark:text-neutral-400">{t('Proyek Sebelumnya', 'Previous')}</span>
                 <span className="font-bold text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 group-hover:text-blue-600 transition-colors">
                   {prevProject.title}
                 </span>
@@ -359,7 +355,7 @@ export default function ProjectCaseStudyPage() {
               className="bento-card p-5 bg-white dark:bg-[#141417] flex items-center justify-between hover:border-blue-500/40 transition group ml-auto w-full sm:w-auto sm:min-w-[240px]"
             >
               <div className="text-right flex-grow">
-                <span className="block text-[11px] text-neutral-400">{t('Proyek Selanjutnya', 'Next')}</span>
+                <span className="block text-[11px] text-neutral-500 dark:text-neutral-400">{t('Proyek Selanjutnya', 'Next')}</span>
                 <span className="font-bold text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 group-hover:text-blue-600 transition-colors">
                   {nextProject.title}
                 </span>
@@ -371,7 +367,7 @@ export default function ProjectCaseStudyPage() {
 
       </main>
 
-      <footer className="py-8 border-t border-neutral-200/60 dark:border-neutral-800/80 text-center text-xs text-neutral-400">
+      <footer className="py-8 border-t border-neutral-200/60 dark:border-neutral-800/80 text-center text-xs text-neutral-500 dark:text-neutral-400">
         &copy; {new Date().getFullYear()} {profile.name}
       </footer>
     </div>

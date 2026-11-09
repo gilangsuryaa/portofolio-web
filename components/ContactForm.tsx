@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { submitContactMessage } from '@/lib/data-service';
-import { Mail, Send, CheckCircle2, AlertCircle, Loader2, MessageSquare, ArrowUpRight } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { Profile } from '@/lib/types';
 import Turnstile from '@/components/Turnstile';
 
@@ -61,20 +61,14 @@ export default function ContactForm({ profile }: ContactFormProps) {
   return (
     <section id="contact" className="py-6">
       <div className="bento-card p-8 sm:p-12 bg-white dark:bg-[#141417]">
-        <div className="bento-glow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Left info */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>{t('Hubungi Saya', 'Let’s Connect')}</span>
-              </div>
-
               <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white tracking-tight leading-tight">
-                {t('Mari Memulai Sesuatu yang Hebat Bersama.', 'Let’s Build Something Great Together.')}
+                {t('Punya proyek atau pertanyaan?', 'Have a project or a question?')}
               </h2>
 
               <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -86,7 +80,7 @@ export default function ContactForm({ profile }: ContactFormProps) {
             </div>
 
             <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-[#191920] border border-neutral-100 dark:border-neutral-800 space-y-1">
-              <span className="text-xs text-neutral-400 font-medium">{t('Email Langsung', 'Direct Email')}</span>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400 font-medium">{t('Email Langsung', 'Direct Email')}</span>
               {/* Alamat email adalah satu kata panjang tanpa spasi, jadi browser
                   tidak punya titik patah alami. Tanpa break-words, teksnya menembus
                   kotak di layar sempit. Ukuran font dikecilkan di mobile agar tetap
@@ -114,7 +108,7 @@ export default function ContactForm({ profile }: ContactFormProps) {
                 </p>
                 <button
                   onClick={() => setStatus('idle')}
-                  className="px-5 py-2.5 rounded-full text-xs font-semibold bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 mt-2"
+                  className="px-5 py-2.5 rounded-lg text-xs font-semibold bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 mt-2"
                 >
                   {t('Kirim Pesan Lain', 'Send Another Message')}
                 </button>
@@ -138,7 +132,7 @@ export default function ContactForm({ profile }: ContactFormProps) {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="John Doe"
+                      placeholder={t('Nama lengkap kamu', 'Your full name')}
                       className="w-full px-4 py-3 rounded-2xl bg-neutral-50 dark:bg-[#18181d] border border-neutral-200/80 dark:border-neutral-800 text-sm text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
                     />
                   </div>
@@ -180,7 +174,7 @@ export default function ContactForm({ profile }: ContactFormProps) {
                       resetKey={turnstileResetKey}
                     />
                     {menungguVerifikasi && (
-                      <p className="text-[11px] text-neutral-400">
+                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                         {t(
                           'Selesaikan verifikasi di atas untuk mengaktifkan tombol kirim.',
                           'Complete the verification above to enable the send button.'

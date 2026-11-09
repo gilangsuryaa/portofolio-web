@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import { Certificate } from '@/lib/types';
-import { Award, ChevronLeft, ChevronRight, X, Calendar, Building2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Calendar, Building2 } from 'lucide-react';
 
 interface CertificatesProps {
   certificates: Certificate[];
@@ -75,10 +75,6 @@ export default function CertificatesSection({ certificates }: CertificatesProps)
       <section id="certificates" className="py-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 mb-2">
-              <Award className="w-3.5 h-3.5" />
-              <span>{t('Pencapaian & Kredensial', 'Achievements & Credentials')}</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
               {t('Sertifikat', 'Certificates')}
             </h2>
@@ -89,7 +85,6 @@ export default function CertificatesSection({ certificates }: CertificatesProps)
         </div>
 
         <div className="bento-card p-6 sm:p-8 bg-white dark:bg-[#141417]">
-          <div className="bento-glow" />
           
           <div
             ref={carouselRef}
@@ -131,17 +126,6 @@ export default function CertificatesSection({ certificates }: CertificatesProps)
               </button>
             )}
 
-            {certificates.length > 1 && (
-              <div className="flex justify-center gap-1.5">
-                {certificates.map((_, idx) => (
-                  <div
-                    key={idx}
-                    className="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700"
-                  />
-                ))}
-              </div>
-            )}
-
             {canScrollRight && (
               <button
                 onClick={() => scroll('right')}
@@ -172,7 +156,7 @@ export default function CertificatesSection({ certificates }: CertificatesProps)
           >
             <button
               onClick={closeModal}
-              className="absolute top-3 right-3 z-10 p-2 rounded-full bg-neutral-100/90 dark:bg-neutral-800/90 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors backdrop-blur-sm"
+              className="absolute top-3 right-3 z-10 p-2 rounded-full bg-neutral-100/90 dark:bg-neutral-800/90 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
               aria-label="Close"
             >
               <X className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />

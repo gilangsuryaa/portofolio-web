@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { Moon, Sun, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Moon, Sun, Menu, X } from 'lucide-react';
 import { Profile } from '@/lib/types';
 
 interface NavbarProps {
@@ -24,7 +24,7 @@ export default function Navbar({ profile }: NavbarProps) {
 
   return (
     <header className="sticky top-4 z-50 max-w-5xl mx-auto px-4 sm:px-6">
-      <nav className="bento-card px-4 sm:px-6 py-3 bg-white/80 dark:bg-[#121215]/80 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-lg shadow-black/[0.03] dark:shadow-black/40 flex items-center justify-between rounded-full">
+      <nav className="bento-card px-4 sm:px-6 py-3 bg-white/80 dark:bg-[#121215]/80 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-lg shadow-black/[0.03] dark:shadow-black/40 flex items-center justify-between rounded-2xl">
         
         {/* Logo & Brand */}
         <Link href="/" className="flex items-center gap-3 group">
@@ -92,7 +92,7 @@ export default function Navbar({ profile }: NavbarProps) {
            <button
              onClick={toggleLang}
              aria-label="Toggle language"
-             className="px-2.5 py-1 text-xs font-semibold rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors relative overflow-hidden"
+             className="px-2.5 py-1 text-xs font-semibold rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors relative overflow-hidden"
            >
              <span className="relative block w-full h-full">
                <span
@@ -115,10 +115,9 @@ export default function Navbar({ profile }: NavbarProps) {
           {/* Contact CTA */}
           <Link
             href="/#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-full bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 shadow-sm transition-all transform hover:-translate-y-0.5"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 shadow-sm transition-colors"
           >
-            <span>{t('Hubungi', 'Get in Touch')}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>{t('Ajak Kerja Sama', 'Work With Me')}</span>
           </Link>
 
           {/* Mobile Menu Button */}
@@ -150,7 +149,7 @@ export default function Navbar({ profile }: NavbarProps) {
           Saat tertutup: transparan, tidak bisa diklik, dan disembunyikan dari
           pembaca layar serta urutan tab lewat `invisible`. */}
       <div
-        className={`md:hidden fixed inset-0 top-20 z-40 px-4 bg-black/40 backdrop-blur-md transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
+        className={`md:hidden fixed inset-0 top-20 z-40 px-4 bg-black/40 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
           mobileOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
         onClick={closeMobile}
@@ -185,9 +184,9 @@ export default function Navbar({ profile }: NavbarProps) {
             <Link
               href="/#contact"
               onClick={closeMobile}
-              className="mt-2 text-center py-2.5 text-xs font-semibold rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+              className="mt-2 text-center py-2.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
             >
-              {t('Hubungi Saya ↵', 'Get in Touch ↵')}
+              {t('Ajak Kerja Sama', 'Work With Me')}
             </Link>
           </div>
       </div>

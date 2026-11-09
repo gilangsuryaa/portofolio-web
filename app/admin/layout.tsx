@@ -68,7 +68,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {/* Logo Brand */}
           <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-red-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-red-500/30">
+              <div className="w-8 h-8 rounded-xl bg-red-500 flex items-center justify-center text-white font-bold text-sm shadow-sm">
                 G
               </div>
               <div>
@@ -134,7 +134,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex-grow flex flex-col min-w-0">
         
         {/* Top bar */}
-        <header className="h-16 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-[#1a1a20]/80 backdrop-blur px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-[#1a1a20]/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
           
           {/* Mobile links scroll */}
           <div className="flex md:hidden items-center gap-2 overflow-x-auto py-1">
