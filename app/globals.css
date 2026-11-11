@@ -146,6 +146,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Dipasang skrip tema di <head> dan dilepas setelah window load, supaya tema
+   yang benar dari server tidak dianimasikan dari tema sebelumnya. Hanya
+   berlaku saat memuat halaman, tidak pernah saat pengguna menekan toggle. */
+html.no-theme-transition *,
+html.no-theme-transition *::before,
+html.no-theme-transition *::after {
+  transition: none !important;
+}
+
 /* Bento Card Base */
 .bento-card {
   background-color: var(--bento-card);

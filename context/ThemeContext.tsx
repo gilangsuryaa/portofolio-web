@@ -13,19 +13,31 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('light');
+export function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: React.ReactNode;
+  initialTheme?: Theme | null;
+}) {
+  // Server sudah mengetahui tema dari cookie, jadi state awal tidak pernah
+  // 'light' paksa: mencegah re-render yang mengubah tema setelah paint pertama.
+  const [theme, setThemeState] = useState<Theme>(initialTheme ?? 'light');
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme | null;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-    setThemeState(initialTheme);
-  }, []);
+    // Kunjungan pertama (tanpa cookie): ikuti keputusan skrip di <head>.
+    const domTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    const resolved = initialTheme ?? domTheme;
+    setThemeState((prev) => (prev === resolved ? prev : resolved));
+    if (!initialTheme) {
+      document.cookie = `theme=${resolved};path=/;max-age=31536000;samesite=lax`;
+    }
+  }, [initialTheme]);
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
     localStorage.setItem('theme', newTheme);
+    document.cookie = `theme=${newTheme};path=/;max-age=31536000;samesite=lax`;
     document.documentElement.classList.toggle('dark', newTheme === 'dark');
     document.documentElement.setAttribute('data-theme', newTheme);
   };
