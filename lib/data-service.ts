@@ -37,6 +37,7 @@ export function clearStoredData(key: string): void {
   } catch (err) {
     console.error('Failed to clear localStorage', err);
   }
+  if (key === 'projects') invalidateProjectCache();
 }
 
 // ---------------- PROFILE ----------------
@@ -214,7 +215,12 @@ export async function deleteSkillItem(id: string): Promise<{ success: boolean; e
 let projectCache: Project[] = [];
 
 function cacheProjects(list: Project[]) {
-  if (list && list.length > 0) projectCache = list;
+  if (list) projectCache = list;
+}
+
+/** Buang cache proyek di memori. Dipanggil saat data dari server berubah. */
+export function invalidateProjectCache(): void {
+  projectCache = [];
 }
 
 /** Pembacaan sinkron, untuk render pertama sebelum data segar tiba. */
@@ -227,7 +233,7 @@ export async function getProjects(): Promise<Project[]> {
   if (supabase) {
     try {
       const { data, error } = await supabase.from('projects').select('*').order('order_index', { ascending: true });
-      if (!error && data && data.length > 0) {
+      if (!error && data) {
         cacheProjects(data as Project[]);
         return data as Project[];
       }
