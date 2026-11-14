@@ -20,6 +20,11 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  // Wajib agar URL relatif pada metadata (OG image, canonical) diubah menjadi
+  // absolut memakai domain kanonik, bukan localhost saat build.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://gilangsuryaramadhan.my.id'
+  ),
   title: 'Gilang Surya Ramadhan - Portfolio',
   description: 'Specialist Programmer & Software Engineering Student at SMK Telkom Purwokerto',
   icons: {
