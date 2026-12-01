@@ -44,6 +44,40 @@ export async function compressImage(file: File, maxWidth = 1600, maxHeight = 160
   });
 }
 
+const IMAGE_TYPES = new Map([
+  ['image/jpeg', 'jpg'],
+  ['image/png', 'png'],
+  ['image/webp', 'webp'],
+  ['image/gif', 'gif'],
+]);
+const DOCUMENT_TYPES = new Map([['application/pdf', 'pdf']]);
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
+
+function safeFolder(folder: string): string {
+  const segments = folder
+    .split('/')
+    .map((segment) => segment.replace(/[^a-zA-Z0-9_-]/g, ''))
+    .filter(Boolean);
+  return segments.length > 0 ? segments.join('/') : 'uploads';
+}
+
+function validateFile(file: File): { extension: string } | { error: string } {
+  const imageExtension = IMAGE_TYPES.get(file.type);
+  if (imageExtension) {
+    if (file.size > MAX_IMAGE_BYTES) return { error: 'Ukuran gambar maksimal 8 MB.' };
+    return { extension: imageExtension };
+  }
+
+  const documentExtension = DOCUMENT_TYPES.get(file.type);
+  if (documentExtension) {
+    if (file.size > MAX_DOCUMENT_BYTES) return { error: 'Ukuran dokumen maksimal 10 MB.' };
+    return { extension: documentExtension };
+  }
+
+  return { error: 'Tipe file tidak diizinkan. Gunakan JPG, PNG, WEBP, GIF, atau PDF.' };
+}
+
 /**
  * Upload a file (image or pdf) to Supabase Storage, with fallback to Base64 DataURL
  */
@@ -54,18 +88,20 @@ export async function uploadFile(
 ): Promise<{ url: string; error?: string }> {
   const supabase = getSupabaseBrowserClient();
 
+  const validation = validateFile(file);
+  if ('error' in validation) return { url: '', error: validation.error };
+
   const isImage = file.type.startsWith('image/');
 
   if (supabase && isSupabaseConfigured) {
     try {
-      const fileExt = file.name.split('.').pop() || (isImage ? 'webp' : 'pdf');
-      const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${fileExt}`;
+      const fileName = `${safeFolder(folder)}/${Date.now()}-${crypto.randomUUID()}.${validation.extension}`;
 
       const { data, error } = await supabase.storage
         .from(bucket)
         .upload(fileName, file, {
           cacheControl: '3600',
-          upsert: true,
+          upsert: false,
         });
 
       if (!error && data) {

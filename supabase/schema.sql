@@ -139,12 +139,32 @@ CREATE TABLE IF NOT EXISTS public.contact_messages (
 -- ------------------------------------------------------------------------------
 -- ROW LEVEL SECURITY (RLS) POLICIES
 -- ------------------------------------------------------------------------------
+-- Tag admin disimpan di app_metadata. Setelah menjalankan schema ini, beri tag
+-- admin ke akun CMS lewat SQL Editor, jika tidak dashboard akan terkunci:
+--   UPDATE auth.users
+--   SET raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}'::jsonb
+--   WHERE email = 'email-admin-anda';
 ALTER TABLE public.profile ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.education ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.skills ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.certificates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
+
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT coalesce((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin', false);
+$$;
+
+REVOKE ALL ON FUNCTION public.is_admin() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.is_admin() FROM anon;
+GRANT EXECUTE ON FUNCTION public.is_admin() TO authenticated;
+
 
 -- Drop existing policies if they exist
 DROP POLICY IF EXISTS "Public Read Profile" ON public.profile;
@@ -167,27 +187,45 @@ CREATE POLICY "Public Read Skills" ON public.skills FOR SELECT USING (true);
 CREATE POLICY "Public Read Projects" ON public.projects FOR SELECT USING (true);
 CREATE POLICY "Public Read Certificates" ON public.certificates FOR SELECT USING (true);
 
--- Public INSERT for contact form
-CREATE POLICY "Public Insert Messages" ON public.contact_messages FOR INSERT WITH CHECK (true);
+-- Public INSERT untuk contact_messages sudah dihapus. Satu-satunya jalur tulis
+-- adalah /api/contact yang memverifikasi Turnstile lalu memakai service role.
 
--- Authenticated (Admin) FULL ACCESS
-CREATE POLICY "Admin Full Access Profile" ON public.profile FOR ALL USING (auth.role() = 'authenticated');
-CREATE POLICY "Admin Full Access Education" ON public.education FOR ALL USING (auth.role() = 'authenticated');
-CREATE POLICY "Admin Full Access Skills" ON public.skills FOR ALL USING (auth.role() = 'authenticated');
-CREATE POLICY "Admin Full Access Projects" ON public.projects FOR ALL USING (auth.role() = 'authenticated');
-CREATE POLICY "Admin Full Access Certificates" ON public.certificates FOR ALL USING (auth.role() = 'authenticated');
-CREATE POLICY "Admin Full Access Messages" ON public.contact_messages FOR ALL USING (auth.role() = 'authenticated');
+-- Authenticated admin FULL ACCESS
+CREATE POLICY "Admin Full Access Profile" ON public.profile FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "Admin Full Access Education" ON public.education FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "Admin Full Access Skills" ON public.skills FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "Admin Full Access Projects" ON public.projects FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "Admin Full Access Certificates" ON public.certificates FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "Admin Full Access Messages" ON public.contact_messages FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 -- ------------------------------------------------------------------------------
 -- SUPABASE STORAGE BUCKET: PORTFOLIO
 -- ------------------------------------------------------------------------------
-INSERT INTO storage.buckets (id, name, public) 
-VALUES ('portfolio', 'portfolio', true)
-ON CONFLICT (id) DO UPDATE SET public = true;
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'portfolio',
+  'portfolio',
+  true,
+  10 * 1024 * 1024,
+  ARRAY['image/jpeg','image/png','image/webp','image/gif','application/pdf']
+)
+ON CONFLICT (id) DO UPDATE SET
+  public = true,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
 
-INSERT INTO storage.buckets (id, name, public) 
-VALUES ('certificates', 'certificates', true)
-ON CONFLICT (id) DO UPDATE SET public = true;
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'certificates',
+  'certificates',
+  true,
+  10 * 1024 * 1024,
+  ARRAY['image/jpeg','image/png','image/webp','image/gif','application/pdf']
+)
+ON CONFLICT (id) DO UPDATE SET
+  public = true,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 -- Drop existing storage policies if they exist
 DROP POLICY IF EXISTS "Public Read Portfolio Storage" ON storage.objects;
@@ -206,15 +244,16 @@ USING (bucket_id = 'portfolio');
 
 CREATE POLICY "Authenticated Upload Portfolio Storage" 
 ON storage.objects FOR INSERT 
-WITH CHECK (bucket_id = 'portfolio' AND auth.role() = 'authenticated');
+WITH CHECK (bucket_id = 'portfolio' AND public.is_admin());
 
 CREATE POLICY "Authenticated Update Portfolio Storage" 
 ON storage.objects FOR UPDATE 
-USING (bucket_id = 'portfolio' AND auth.role() = 'authenticated');
+USING (bucket_id = 'portfolio' AND public.is_admin())
+WITH CHECK (bucket_id = 'portfolio' AND public.is_admin());
 
 CREATE POLICY "Authenticated Delete Portfolio Storage" 
 ON storage.objects FOR DELETE 
-USING (bucket_id = 'portfolio' AND auth.role() = 'authenticated');
+USING (bucket_id = 'portfolio' AND public.is_admin());
 
 -- Certificates bucket policies
 CREATE POLICY "Public Read Certificates Storage" 
@@ -223,15 +262,16 @@ USING (bucket_id = 'certificates');
 
 CREATE POLICY "Authenticated Upload Certificates Storage" 
 ON storage.objects FOR INSERT 
-WITH CHECK (bucket_id = 'certificates' AND auth.role() = 'authenticated');
+WITH CHECK (bucket_id = 'certificates' AND public.is_admin());
 
 CREATE POLICY "Authenticated Update Certificates Storage" 
 ON storage.objects FOR UPDATE 
-USING (bucket_id = 'certificates' AND auth.role() = 'authenticated');
+USING (bucket_id = 'certificates' AND public.is_admin())
+WITH CHECK (bucket_id = 'certificates' AND public.is_admin());
 
 CREATE POLICY "Authenticated Delete Certificates Storage" 
 ON storage.objects FOR DELETE 
-USING (bucket_id = 'certificates' AND auth.role() = 'authenticated');
+USING (bucket_id = 'certificates' AND public.is_admin());
 
 -- ------------------------------------------------------------------------------
 -- SEED INITIAL DATA

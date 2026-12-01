@@ -34,7 +34,8 @@ Buka [http://localhost:3000](http://localhost:3000) di browser.
 
 ### 2. Membuka Admin Dashboard
 Akses halaman admin di [http://localhost:3000/admin](http://localhost:3000/admin).
-- Jika belum menghubungkan Supabase, Anda dapat mengklik tombol **"Masuk Cepat Mode Administrator (Demo)"** untuk langsung mengakses dashboard dan mencoba semua fitur CRUD.
+- Jika Supabase belum dihubungkan, login memakai mode lokal: isi email apa pun dan kata sandi boleh kosong. Mode ini hanya untuk development.
+- Jika Supabase aktif, login wajib memakai akun Supabase yang sudah ditandai `role: admin` di `app_metadata`.
 
 ---
 
@@ -43,6 +44,8 @@ Akses halaman admin di [http://localhost:3000/admin](http://localhost:3000/admin
 1. Buat project baru di [supabase.com](https://supabase.com).
 2. Buka menu **SQL Editor** di dashboard Supabase Anda.
 3. Buka file `supabase/schema.sql` di project ini, copy seluruh kodenya, paste ke SQL Editor Supabase, lalu klik **Run**.
+   - Untuk database yang sudah berjalan, jangan jalankan ulang `schema.sql`; jalankan file di `supabase/migrations/` secara berurutan.
+   - `004_admin_role_and_storage_lock.sql` wajib dijalankan agar hanya akun admin yang bisa mengubah konten.
 4. Buka menu **Project Settings -> API** di Supabase, lalu salin:
    - `Project URL`
    - `anon / public key`
@@ -50,9 +53,19 @@ Akses halaman admin di [http://localhost:3000/admin](http://localhost:3000/admin
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJh......
+   SUPABASE_SERVICE_ROLE_KEY=eyJh......
+   NEXT_PUBLIC_TURNSTILE_SITE_KEY=...
+   TURNSTILE_SECRET_KEY=...
    ```
-6. Buka menu **Authentication -> Users** di Supabase dan buat akun admin untuk login ke CMS, atau gunakan menu Signup.
-7. Restart server Next.js (`npm run dev`), dan website Anda kini 100% terhubung secara live ke Supabase!
+6. Buka menu **Authentication -> Users** di Supabase dan buat akun admin untuk login ke CMS.
+7. Tandai akun itu sebagai admin lewat SQL Editor:
+   ```sql
+   UPDATE auth.users
+   SET raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}'::jsonb
+   WHERE email = 'email-admin-anda';
+   ```
+8. Di **Authentication -> Providers -> Email**, matikan **Allow new users to sign up**. Tanpa ini, siapa pun bisa membuat akun.
+9. Restart server Next.js (`npm run dev`), dan website Anda kini 100% terhubung secara live ke Supabase!
 
 ---
 

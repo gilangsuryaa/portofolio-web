@@ -6,10 +6,22 @@ interface RateLimit {
   resetAt: number;
 }
 
-const store = new Map<string, RateLimit>();
+// Simpan di globalThis agar hitungan tidak reset setiap hot reload di development.
+const globalStore = globalThis as typeof globalThis & {
+  __contactRateLimit?: Map<string, RateLimit>;
+};
+const store = (globalStore.__contactRateLimit ??= new Map<string, RateLimit>());
+
+function prune(now: number) {
+  for (const [ip, record] of store.entries()) {
+    if (now >= record.resetAt) store.delete(ip);
+  }
+}
 
 export function checkRateLimit(ip: string | null): boolean {
-  if (!ip) return true;
+  // Tanpa IP kita tidak bisa memisahkan pengirim. Di production tolak (fail closed),
+  // di development izinkan agar form tetap bisa diuji dari localhost.
+  if (!ip) return process.env.NODE_ENV !== 'production';
 
   const now = Date.now();
   const record = store.get(ip);
@@ -27,11 +39,4 @@ export function checkRateLimit(ip: string | null): boolean {
   return true;
 }
 
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, record] of store.entries()) {
-    if (now >= record.resetAt) {
-      store.delete(ip);
-    }
-  }
-}, 5 * 60 * 1000);
+setInterval(() => prune(Date.now()), 5 * 60 * 1000);

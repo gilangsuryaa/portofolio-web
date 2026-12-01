@@ -16,15 +16,21 @@ const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/sit
 const MAX_NAME = 100;
 const MAX_EMAIL = 200;
 const MAX_MESSAGE = 5000;
+const MAX_BODY_BYTES = 20_000;
 
 type VerifyResult = { ok: boolean; reason?: string; skipped?: boolean };
 
 async function verifyTurnstile(token: string | undefined, ip: string | null): Promise<VerifyResult> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
 
-  // Turnstile belum dikonfigurasi — lewati agar situs tetap berfungsi sebelum
-  // kuncinya dipasang. Begitu TURNSTILE_SECRET_KEY diisi, verifikasi wajib.
-  if (!secret) return { ok: true, skipped: true };
+  // Di production, secret yang hilang berarti endpoint terbuka untuk spam.
+  // Tolak, jangan lewati. Di development tetap dilewati agar form bisa diuji.
+  if (!secret) {
+    if (process.env.NODE_ENV === 'production') {
+      return { ok: false, reason: 'turnstile-not-configured' };
+    }
+    return { ok: true, skipped: true };
+  }
 
   if (!token) return { ok: false, reason: 'token-tidak-ada' };
 
@@ -47,16 +53,29 @@ async function verifyTurnstile(token: string | undefined, ip: string | null): Pr
 }
 
 function clientIp(req: NextRequest): string | null {
+  // Entri pertama x-forwarded-for bisa dikirim klien. Entri terakhir ditambahkan
+  // proxy terdekat, jadi lebih dipercaya untuk rate limit.
   const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return req.headers.get('x-real-ip');
+  if (forwarded) {
+    const hops = forwarded.split(',').map((hop) => hop.trim()).filter(Boolean);
+    if (hops.length > 0) return hops[hops.length - 1];
+  }
+  return req.headers.get('x-real-ip') || req.headers.get('cf-connecting-ip');
 }
 
 export async function POST(req: NextRequest) {
   const ip = clientIp(req);
-  
+
+  const contentLength = Number(req.headers.get('content-length') || 0);
+  if (contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ success: false, error: 'data-terlalu-panjang' }, { status: 413 });
+  }
+
   if (!checkRateLimit(ip)) {
-    return NextResponse.json({ success: false, error: 'terlalu-banyak-permintaan' }, { status: 429 });
+    return NextResponse.json(
+      { success: false, error: 'terlalu-banyak-permintaan' },
+      { status: 429, headers: { 'Retry-After': '3600' } }
+    );
   }
 
   let body: any;
@@ -86,7 +105,8 @@ export async function POST(req: NextRequest) {
   const verified = await verifyTurnstile(turnstileToken, clientIp(req));
   if (!verified.ok) {
     console.warn('Turnstile menolak pengiriman:', verified.reason);
-    return NextResponse.json({ success: false, error: 'verifikasi-gagal' }, { status: 403 });
+    const status = verified.reason === 'turnstile-not-configured' ? 503 : 403;
+    return NextResponse.json({ success: false, error: 'verifikasi-gagal' }, { status });
   }
 
   const supabase = getSupabaseServerClient();
